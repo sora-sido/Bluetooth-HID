@@ -47,8 +47,8 @@ class FrMacLayoutTest {
 
     @Test
     fun registry() {
-        assertEquals(listOf("us", "fr-win", "fr-linux", "fr-mac"), Layouts.ALL.map { it.id })
-        assertEquals("fr-mac", Layouts.byId("fr-mac").id)
+        assertEquals(listOf("us", "fr-win", "fr-linux", "fr-mac", "jis"), Layouts.ALL.map { it.id })
+        assertEquals("fr-mac", Layouts.byId("fr-mac", "jis").id)
         assertEquals("us", Layouts.byId("nope").id)
         assertEquals("fr-win", Layouts.defaultIdFor("fr"))
         assertEquals("us", Layouts.defaultIdFor("de"))

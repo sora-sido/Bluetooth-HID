@@ -10,7 +10,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.fnosari.bluetoothhid"
+        applicationId = "com.custom.bluetoothhid"
         minSdk = 33
         targetSdk = 37
         versionCode = 5

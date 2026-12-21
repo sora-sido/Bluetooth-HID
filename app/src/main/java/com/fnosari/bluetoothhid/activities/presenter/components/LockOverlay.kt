@@ -44,7 +44,7 @@ private const val UNLOCK_WINDOW_MS = 3000L
  * Tap anywhere → Unlock button for 3 s → tap it to unlock.
  */
 @Composable
-fun LockOverlay(onUnlock: () -> Unit) {
+fun LockOverlay(time: String, onUnlock: () -> Unit) {
     val gate = remember { UnlockGate(UNLOCK_WINDOW_MS) }
     var armed by remember { mutableStateOf(false) }
     var armCount by remember { mutableIntStateOf(0) }
@@ -84,6 +84,7 @@ fun LockOverlay(onUnlock: () -> Unit) {
             modifier = Modifier.padding(32.dp)
         ) {
             Icon(Icons.Rounded.Lock, contentDescription = null, tint = Color.Gray, modifier = Modifier.size(48.dp))
+            Text(time, color = Color.Gray, style = MaterialTheme.typography.displayMedium)
             Text(
                 stringResource(R.string.presenter_locked),
                 color = Color.Gray,

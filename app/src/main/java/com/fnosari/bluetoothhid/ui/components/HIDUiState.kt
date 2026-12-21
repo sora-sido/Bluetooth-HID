@@ -34,6 +34,7 @@ fun layoutLabel(id: String): Int = when (id) {
     "fr-win" -> R.string.layout_fr_win
     "fr-linux" -> R.string.layout_fr_linux
     "fr-mac" -> R.string.layout_fr_mac
+    "jis" -> R.string.layout_jis
     else -> R.string.layout_us
 }
 

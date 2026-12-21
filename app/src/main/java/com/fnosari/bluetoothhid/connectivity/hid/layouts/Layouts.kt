@@ -5,7 +5,7 @@ object Layouts {
     val FR_WIN = FrAzertyLayout(linux = false)
     val FR_LINUX = FrAzertyLayout(linux = true)
 
-    val ALL: List<KeyboardLayout> = listOf(UsLayout, FR_WIN, FR_LINUX, FrMacLayout)
+    val ALL: List<KeyboardLayout> = listOf(UsLayout, FR_WIN, FR_LINUX, FrMacLayout, JisLayout)
 
     fun byId(id: String): KeyboardLayout = ALL.firstOrNull { it.id == id } ?: UsLayout
 

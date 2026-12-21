@@ -1,5 +1,6 @@
 package com.fnosari.bluetoothhid.activities.presenter.screens
 
+import android.os.SystemClock
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,7 +24,10 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -37,6 +41,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.fnosari.bluetoothhid.R
 import com.fnosari.bluetoothhid.activities.presenter.components.LockOverlay
+import com.fnosari.bluetoothhid.activities.presenter.components.TimerBar
 import com.fnosari.bluetoothhid.connectivity.hid.HIDConsumer
 import com.fnosari.bluetoothhid.connectivity.hid.PresenterAction
 import com.fnosari.bluetoothhid.services.HIDService
@@ -44,7 +49,9 @@ import com.fnosari.bluetoothhid.services.HIDState
 import com.fnosari.bluetoothhid.ui.components.ConnectionBanner
 import com.fnosari.bluetoothhid.ui.components.connectionState
 import com.fnosari.bluetoothhid.ui.layouts.BasicLayoutWithTopBar
+import com.fnosari.bluetoothhid.utils.PresentationTimer
 import com.fnosari.bluetoothhid.utils.rememberHIDService
+import kotlinx.coroutines.delay
 
 @Composable
 fun PresenterScreen(
@@ -59,6 +66,23 @@ fun PresenterScreen(
 
     fun send(action: PresenterAction) = onAction(action)
     var locked by rememberSaveable { mutableStateOf(false) }
+
+    var accumulated by rememberSaveable { mutableLongStateOf(0L) }
+    var startedAt by rememberSaveable { mutableLongStateOf(PresentationTimer.STOPPED) }
+    val timer = PresentationTimer(accumulated, startedAt)
+    var now by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
+    LaunchedEffect(timer.running) {
+        while (timer.running) {
+            now = SystemClock.elapsedRealtime()
+            delay(200)
+        }
+    }
+    val time = PresentationTimer.format(timer.elapsedMs(maxOf(now, startedAt)))
+
+    fun update(next: PresentationTimer) {
+        accumulated = next.accumulatedMs
+        startedAt = next.startedAtMs
+    }
 
     Box(Modifier.fillMaxSize()) {
         BasicLayoutWithTopBar(
@@ -76,6 +100,16 @@ fun PresenterScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.weight(1f).padding(16.dp)
                 ) {
+                    TimerBar(
+                        time = time,
+                        running = timer.running,
+                        onToggle = {
+                            val t = SystemClock.elapsedRealtime()
+                            now = t
+                            update(if (timer.running) timer.pause(t) else timer.start(t))
+                        },
+                        onReset = { update(PresentationTimer()) }
+                    )
                     Zone(
                         label = stringResource(R.string.presenter_previous),
                         icon = Icons.AutoMirrored.Rounded.ArrowBack,
@@ -119,7 +153,7 @@ fun PresenterScreen(
                 }
             }
         }
-        if (locked) LockOverlay(onUnlock = { locked = false })
+        if (locked) LockOverlay(time = time, onUnlock = { locked = false })
     }
 }
 

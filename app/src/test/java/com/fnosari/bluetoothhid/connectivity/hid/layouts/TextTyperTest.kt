@@ -93,7 +93,7 @@ class TextTyperTest {
     @Test
     fun randomPasswordsRoundTrip() {
         val rnd = Random(42)
-        for (layout in listOf(UsLayout, Layouts.FR_WIN, Layouts.FR_LINUX, FrMacLayout)) {
+        for (layout in listOf(UsLayout, Layouts.FR_WIN, Layouts.FR_LINUX, FrMacLayout, JisLayout)) {
             val alphabet = (32..126).map { it.toChar() }.filter { layout.strokesFor(it)?.size == 1 }
             repeat(50) {
                 val pwd = String(CharArray(200) { alphabet[rnd.nextInt(alphabet.size)] })

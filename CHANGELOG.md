@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+- Japanese JIS host layout (`\`, `_`, `|` cannot be typed without changing the HID descriptor).
+- Presenter: elapsed-time stopwatch, also shown on the lock screen.
+
+### Changed
+- Custom build: application ID `com.custom.bluetoothhid`, name "BT Clicker Custom".
+
 ## [1.3.0] - 2026-12-09
 
 ### Added

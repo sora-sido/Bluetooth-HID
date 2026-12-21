@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Bluetooth HID</string>
+    <string name="app_name">BT Clicker Custom</string>
     <string name="scan_activity_name">Scan</string>
     <string name="keyboard_activity_name">Keyboard</string>
     <string name="mouse_activity_name">Mouse</string>
@@ -131,4 +131,8 @@
     <string name="error_usb_no_hid_gadget">This phone\'s kernel can\'t act as a USB keyboard (no HID gadget support).</string>
     <string name="error_usb_setup_failed">Could not set up the USB port as a keyboard. Unplug, replug and retry.</string>
     <string name="error_usb_helper_died">The USB connection stopped unexpectedly.</string>
+    <string name="layout_jis">Japanese JIS (Windows/Linux)</string>
+    <string name="presenter_timer_start">Start timer</string>
+    <string name="presenter_timer_pause">Pause timer</string>
+    <string name="presenter_timer_reset">Reset timer</string>
 </resources>

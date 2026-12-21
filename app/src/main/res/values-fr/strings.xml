@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Bluetooth HID</string>
+    <string name="app_name">BT Clicker Custom</string>
     <string name="scan_activity_name">Scanner</string>
     <string name="keyboard_activity_name">Clavier</string>
     <string name="mouse_activity_name">Souris</string>
@@ -121,4 +121,8 @@
     <string name="error_usb_no_hid_gadget">Le noyau de ce téléphone ne peut pas servir de clavier USB (pas de support HID gadget).</string>
     <string name="error_usb_setup_failed">Impossible de configurer le port USB en clavier. Débranchez, rebranchez et réessayez.</string>
     <string name="error_usb_helper_died">La connexion USB s\'est arrêtée de façon inattendue.</string>
+    <string name="layout_jis">Japonais JIS (Windows/Linux)</string>
+    <string name="presenter_timer_start">Démarrer le chrono</string>
+    <string name="presenter_timer_pause">Mettre le chrono en pause</string>
+    <string name="presenter_timer_reset">Réinitialiser le chrono</string>
 </resources>
